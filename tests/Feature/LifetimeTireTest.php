@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\LifetimeTire;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,9 +13,10 @@ class LifetimeTireTest extends TestCase
 
     public function test_lifetime_tire_page_loads_with_dashboard_content(): void
     {
+        $user = User::factory()->create();
         LifetimeTire::factory()->create();
 
-        $response = $this->get('/lifetime-tires');
+        $response = $this->actingAs($user)->get('/lifetime-tires');
 
         $response->assertStatus(200);
         $response->assertSee('Lifetime Tire');
@@ -24,6 +26,9 @@ class LifetimeTireTest extends TestCase
 
     public function test_lifetime_tire_can_be_updated_and_deleted(): void
     {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
         $tire = LifetimeTire::factory()->create([
             'Unit' => 'Unit-1',
             'Merk' => 'Bridgestone',
